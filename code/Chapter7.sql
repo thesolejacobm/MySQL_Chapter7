@@ -39,3 +39,20 @@ Query 2.b
 SELECT payment.customer_id, payment.payment_date, payment.amount FROM payment
 INNER JOIN customer on payment.customer_id = customer.customer_id
 WHERE customer.store_id = 2;
+
+/*
+ Query 3.a
+    NEEDS:
+        - Subquery in the WHERE clause using ALL operator
+        - Display customer payments where amount is greater than customer 1's
+        - order by customer id and payment date
+ */
+
+USE if26jacof_sakila;
+SELECT customer_id, payment_date, amount FROM payment
+WHERE amount > ALL (
+    SELECT amount
+    FROM payment
+    WHERE customer_id = 1
+)
+ORDER BY customer_id, payment_date
