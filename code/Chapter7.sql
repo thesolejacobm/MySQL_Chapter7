@@ -68,3 +68,14 @@ USE if26jacof_sakila;
 SELECT customer_id, payment_date, amount FROM payment
 WHERE amount > (SELECT MAX(amount) FROM payment WHERE customer_id=1)
 ORDER BY customer_id, payment_date
+
+/*
+ Query 4.a
+    NEEDS:
+        - Use the AVG function to display each customer's amount paid
+ */
+
+USE if26jacof_sakila;
+SELECT customer_id, AVG(amount)
+FROM payment
+GROUP BY customer_id;
