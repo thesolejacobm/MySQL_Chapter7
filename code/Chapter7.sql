@@ -79,3 +79,20 @@ USE if26jacof_sakila;
 SELECT customer_id, AVG(amount)
 FROM payment
 GROUP BY customer_id;
+
+/*
+ Query 4.
+    NEEDS:
+        - Use a correlated subquery in the WHERE clause
+        - Count all customer's payments that are higher than the average
+ */
+
+USE if26jacof_sakila;
+SELECT customer_id, count(amount) as amount_above_avg
+FROM payment payment1
+WHERE amount > (
+        SELECT avg(amount)
+        FROM payment payment2
+        WHERE payment2.customer_id = payment1.customer_id
+    )
+GROUP by customer_id;
