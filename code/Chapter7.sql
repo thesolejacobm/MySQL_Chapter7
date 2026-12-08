@@ -56,3 +56,15 @@ WHERE amount > ALL (
     WHERE customer_id = 1
 )
 ORDER BY customer_id, payment_date
+
+/*
+ Query 3.b
+    NEEDS:
+        - Subquery using the MAX function instead of the ALL Operator
+        - Rewrite 3.a
+ */
+
+USE if26jacof_sakila;
+SELECT customer_id, payment_date, amount FROM payment
+WHERE amount > (SELECT MAX(amount) FROM payment WHERE customer_id=1)
+ORDER BY customer_id, payment_date
