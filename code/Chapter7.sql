@@ -81,7 +81,7 @@ FROM payment
 GROUP BY customer_id;
 
 /*
- Query 4.
+ Query 4.b
     NEEDS:
         - Use a correlated subquery in the WHERE clause
         - Count all customer's payments that are higher than the average
